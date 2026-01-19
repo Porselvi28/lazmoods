@@ -1,0 +1,12 @@
+flask
+flask-cors
+spotipy
+numpy
+opencv-python
+mediapipe
+fer
+tensorflow
+sounddevice
+librosa
+matplotlib
+pillow

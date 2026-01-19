@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LazMoods — Emotion Music Recommender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-glob"></div>
+    <div class="background-glob glob-2"></div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="toast-container">
+        <span class="toast-icon">✅</span>
+        <span id="toast-message">Spotify connected successfully!</span>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="header-top">
+                <h1>LazMoods</h1>
+                <button id="fullscreen-btn" class="btn-icon" aria-label="Toggle Fullscreen"
+                    onclick="toggleFullScreen()">
+                    ⛶
+                </button>
+            </div>
+            <p class="subtitle">Emotion Music Recommender</p>
+        </header>
+
+        <main>
+            <!-- Mood Display Section -->
+            <section class="glass-panel mood-section">
+                <div class="mood-indicator">
+                    <div id="mood-badge" class="mood-badge neutral">
+                        <span id="mood-emoji" class="mood-emoji">😐</span>
+                    </div>
+                    <div class="mood-text">
+                        <h2 id="current-mood">Neutral</h2>
+                        <p id="mood-reaction">Calm, cool, and collected.</p>
+                    </div>
+                </div>
+                <div id="status-bar" class="status-message">Idle — ready.</div>
+            </section>
+
+            <!-- Controls Section -->
+            <section class="glass-panel controls-section">
+                <div class="control-group">
+                    <label>Language</label>
+                    <select id="language-select">
+                        <option value="Any">Any</option>
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Malayalam">Malayalam</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Punjabi">Punjabi</option>
+                        <option value="Marathi">Marathi</option>
+                        <option value="Bengali">Bengali</option>
+                        <option value="Gujarati">Gujarati</option>
+                        <option value="Urdu">Urdu</option>
+                        <option value="Bhojpuri">Bhojpuri</option>
+                        <option value="Odia">Odia</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Genre</label>
+                    <select id="genre-select">
+                        <option value="Any">Any</option>
+                        <option value="Pop">Pop</option>
+                        <option value="Rock">Rock</option>
+                        <option value="Hip Hop">Hip Hop</option>
+                        <option value="Romantic">Romantic</option>
+                        <option value="Classical">Classical</option>
+                        <option value="Workout">Workout</option>
+                        <option value="Jazz">Jazz</option>
+                        <option value="Blues">Blues</option>
+                        <option value="Metal">Metal</option>
+                        <option value="Country">Country</option>
+                        <option value="Indie">Indie</option>
+                        <option value="Electronic">Electronic</option>
+                        <option value="K-Pop">K-Pop</option>
+                        <option value="Devotional">Devotional</option>
+                        <option value="Party">Party</option>
+                    </select>
+                </div>
+
+                <div class="button-grid">
+                    <button onclick="connectSpotify()" class="btn btn-spotify">
+                        <span class="icon">🔗</span> Connect Spotify
+                    </button>
+                    <button onclick="detectMood()" class="btn btn-primary">
+                        <span class="icon">🎭</span> Detect Mood
+                    </button>
+                    <button onclick="getRecommendations()" class="btn btn-secondary">
+                        <span class="icon">🎧</span> Recommend
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="glass-panel results-section">
+                <h3>Recommendations</h3>
+                <div id="recommendations-list" class="track-list">
+                    <div class="empty-state">No recommendations yet. Detect mood first!</div>
+                </div>
+                <div class="action-buttons">
+                    <button onclick="createPlaylist()" class="btn btn-outline" id="save-playlist-btn" disabled>
+                        ➕ Create Playlist
+                    </button>
+                    <button onclick="playFirst()" class="btn btn-outline" id="play-first-btn" disabled>
+                        ▶️ Play First
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
